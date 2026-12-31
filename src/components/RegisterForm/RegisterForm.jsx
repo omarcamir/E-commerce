@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import axios from 'axios';
-import styles from "./RegisterForm.module.css";
 import { useState } from "react";
 const RegisterForm = () => {
     const navigate = useNavigate();

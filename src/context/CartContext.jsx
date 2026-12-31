@@ -1,5 +1,5 @@
 import axios from "axios";
-import { createContext, useContext, useState } from "react";
+import { createContext, useCallback, useContext, useState } from "react";
 import { useAuth } from "./AuthContext";
 
 const CartContext = createContext();
@@ -30,15 +30,17 @@ function CartContextProvider({ children }) {
     }
   }
 
-  async function getCartItems() {
+  const getCartItems = useCallback(async () => {
     try {
-      const { data } = await axios.get(endPoint, { headers });
+      const { data } = await axios.get(endPoint, {
+        headers: { token: userToken },
+      });
       setNumOfCartItems(data.numOfCartItems);
       return data;
     } catch (error) {
       console.error(error);
     }
-  }
+  }, [userToken]);
   async function removeFromCart(cartItemId) {
     try {
       const { data } = await axios.delete(`${endPoint}/${cartItemId}`, {

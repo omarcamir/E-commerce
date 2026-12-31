@@ -47,7 +47,7 @@ const Cart = () => {
 
     // Call getCart function
     getCart();
-  }, []);
+  }, [getCartItems]);
   return (
     <Container className="py-5">
       <Helmet title="Cart"></Helmet>
